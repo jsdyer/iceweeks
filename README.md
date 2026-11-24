@@ -21,3 +21,11 @@ The displayed retrieval date refers to the chart index. Opening the tool loads a
 A weekly GitHub Actions job queries the catalogue in monthly windows, checks the series, provider, asset hosts, chart count and previously indexed dates, then publishes the updated snapshot. Failed catalogue checks preserve the published index. Run `python3 scripts/refresh.py` to refresh locally. If the upstream site changes its product catalogue format, review the parser before replacing existing data. Keep tool.json and the marked guide above current with the scope of the app.
 
 Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, and `python3 scripts/build.py`. Serve dist with `python3 -m http.server 8000 --directory dist`. CI exercises week and season selection, missing images and mobile layout in Chromium.
+
+<!-- schedule-reliability -->
+## Schedule reliability
+
+Public GitHub repositories can have scheduled workflows disabled after 60 days of inactivity. A separate weekly [schedule guard](.github/workflows/schedule-guard.yml) calls GitHub's enable-workflow API for an explicit list of refresh workflows and itself. It can restore workflows disabled for inactivity, preserves manually disabled workflows, and runs independently of collection failures.
+
+This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
+<!-- /schedule-reliability -->
