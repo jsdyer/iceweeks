@@ -1,8 +1,8 @@
 {
- "retrieved": "2026-12-09",
- "count": 55,
+ "retrieved": "2026-12-10",
+ "count": 56,
  "first": "2024-02-12",
- "latest": "2026-04-27",
+ "latest": "2026-12-07",
  "charts": [
   {
    "date": "2024-02-12",
@@ -333,6 +333,12 @@
    "id": "WIS57CT_20260427",
    "image": "https://www.polarview.aq/images/ilp/products/22_CIS/2213_CanadaEastCoast_Conc/20260427/WIS57CT_20260427.ql.jpg",
    "pdf": "https://www.polarview.aq/images/ilp/products/22_CIS/2213_CanadaEastCoast_Conc/20260427/WIS57CT_20260427.pdf"
+  },
+  {
+   "date": "2026-12-07",
+   "id": "20261207",
+   "image": "https://www.polarview.aq/images/ilp/products/22_CIS/2213_CanadaEastCoast_Conc/20261207/WIS57CT_20261207.ql.jpg",
+   "pdf": "https://www.polarview.aq/images/ilp/products/22_CIS/2215_CanadaEastCoast_SIGRID3/20261207/07122026_CEXPREC.zip"
   }
  ]
 }
