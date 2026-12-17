@@ -1,7 +1,7 @@
-import {season, weeks, weekDates, match} from "./model.mjs";
+import {season, weeks, weekDates, match, latestPair, sharedWeeks} from "./model.mjs";
 const get = id => document.getElementById(id);
 const week = get("week");
-let charts = [], timer;
+let charts = [], timer, latest;
 function text(tag, value, cls) {
   const e = document.createElement(tag); e.textContent=value;
   if (cls) e.className=cls;
@@ -38,6 +38,22 @@ function render() {
   const n = Number(week.value);
   get("week-label").textContent = "Week "+(n+1)+" of "+weeks;
   get("prev").disabled=n===0;get("next").disabled=n===weeks-1;
+  const first = Number(get("first").value), second = Number(get("second").value);
+  const shared = sharedWeeks(charts,first,second);
+  const nearest = shared.slice().sort((a,b)=>Math.abs(a-n)-Math.abs(b-n))[0];
+  const both = shared.includes(n);
+  get("coverage").textContent = first === second ? "Choose different winters to compare their charts." :
+    !shared.length ? "These winters have no weeks in common in this index." :
+    both ? "Both winters have charts for week "+(n+1)+". "+shared.length+" of "+weeks+" weeks overlap." :
+    "This week has a gap. "+shared.length+" of "+weeks+" weeks have charts in both winters.";
+  const jump = get("compare");
+  jump.hidden = first === second || both || !shared.length;
+  if (!jump.hidden) {
+    jump.textContent = "Compare week "+(nearest+1);
+    jump.onclick = ()=>{stop();week.value=nearest;render();week.focus();};
+  }
+  get("latest").hidden = !latest ||
+    (first===latest.first && second===latest.second && n===latest.week);
   display("first",n);display("second",n);
 }
 function step(by) {
@@ -55,6 +71,15 @@ async function load() {
     sel.value = years[Math.min(idx, years.length-1)];
     sel.addEventListener("change",()=>{stop();render();});
   }
+  latest = latestPair(charts);
+  function openLatest() {
+    stop();
+    get("first").value=latest.first;
+    get("second").value=latest.second;
+    week.value=latest.week;
+  }
+  if (latest) openLatest();
+  get("latest").onclick = ()=>{openLatest();render();week.focus();};
   get("prev").onclick = ()=>{stop();step(-1);};
   get("next").onclick = ()=>{stop();step(1);};
   get("play").onclick = ()=>{

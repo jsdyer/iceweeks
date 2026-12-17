@@ -5,14 +5,14 @@
 Compare weekly East Coast total ice concentration charts issued by the Canadian Ice Service. Choose two winters and move through the same week of each. Open a chart PDF for the full-resolution map and legend.
 
 <!-- coolcode:guide -->
-Choose winters 2025–2026 and 2024–2025 and move to week 12 to compare the charts issued February 16, 2026 and February 17, 2025. An empty panel means the archive index has no chart in that week.
+Start on the latest week shared by two winters. Choose winters 2025–2026 and 2024–2025 and move to week 12 to compare the charts issued February 16, 2026 and February 17, 2025. If a week has a gap, jump to the nearest week with charts for both winters.
 <!-- /coolcode:guide -->
 
 ## Chart source and coverage
 
 The [Ice Logistics Portal](https://www.icelogistics.info/ice-charts?iceChartProductId=2213), maintained for the International Ice Charting Working Group, indexes the Canadian Ice Service East Coast concentration product (2213). Preview images and PDF files are served by the portal’s Polar View archive. Consult the [Canadian Ice Service archive guide](https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/archive-overview/information-about-data.html) for information about Canadian ice analyses.
 
-The index checks December through April from winter 2023–2024 onward. The app shows the available date range and the date of the latest catalogue check. Weekly bins start on December 1, with the last bin ending on April 30. The first bin always covers December 1–7. Leap years shift the later date labels by a day. Each panel shows the actual issue date, and all matching chart links appear if a bin has several issues. Empty weeks are retained. Use the coastline to compare the same area across winters. A chart describes conditions analyzed for its issue date and belongs to a historical series.
+The index checks December through April from winter 2023–2024 onward. The app shows the available date range and the date of the latest catalogue check. Weekly bins start on December 1, with the last bin ending on April 30. The first bin always covers December 1–7. Leap years shift the later date labels by a day. Each panel shows the actual issue date, and all matching chart links appear if a bin has several issues. The starting pair takes the newest winter with an overlap, its most recent overlapping predecessor and their latest shared week. Empty weeks are retained. An empty chart indicates an index gap, which cannot establish ice-free conditions. Use the coastline to compare the same area across winters. A chart describes conditions analyzed for its issue date and belongs to a historical series.
 
 The displayed retrieval date refers to the chart index. Opening the tool loads available preview images directly from Polar View, and opening a PDF contacts the same provider. The app stores no user selections.
 
