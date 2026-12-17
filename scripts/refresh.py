@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 import time
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,6 +36,26 @@ class ChartScripts(HTMLParser):
                 self.data.append(json.JSONDecoder().raw_decode(payload.split('"currentPageData":', 1)[1])[0])
 
 
+def chart_urls(issued):
+    day = issued.strftime("%Y%m%d")
+    stem = ("https://www.polarview.aq/images/ilp/products/22_CIS/"
+            f"2213_CanadaEastCoast_Conc/{day}/WIS57CT_{day}")
+    return stem + ".ql.jpg", stem + ".pdf"
+
+
+def validate(index):
+    charts = index["charts"]
+    if not charts or index["count"] != len(charts):
+        raise ValueError("Incomplete chart index")
+    days = [date.fromisoformat(row["date"]) for row in charts]
+    if (days != sorted(set(days)) or index["first"] != charts[0]["date"]
+            or index["latest"] != charts[-1]["date"] or days[-1] > date.fromisoformat(index["retrieved"])):
+        raise ValueError("Inconsistent chart dates")
+    for day, row in zip(days, charts):
+        if (row["image"], row["pdf"]) != chart_urls(day):
+            raise ValueError(f"Expected matching East Coast chart preview and PDF for {day}")
+
+
 def parse(page, start, end):
     parser = ChartScripts()
     parser.feed(page)
@@ -46,11 +66,14 @@ def parse(page, start, end):
         issued = date.fromisoformat(item["issueDate"][:10])
         if item["providerShortName"] != "CIS" or str(item["productId"]) != "2213" or not start <= issued <= end:
             raise ValueError("Unexpected provider, series or date")
-        assets = {a['role']: a['href'] for a in item["assets"]}
-        links = [assets["quicklook"], assets["product"]]
-        if any(urlsplit(u).scheme != 'https' or urlsplit(u).hostname != 'www.polarview.aq' for u in links):
-            raise ValueError("Unexpected chart asset origin")
-        rows.append(dict(date=issued.isoformat(), id=item["itemName"], image=links[0], pdf=links[1]))
+        # A single issue can list both a 2213 chart PDF and a 2215 GIS
+        # archive as "product". Select by role, series, date and format.
+        # Both exact URLs must be listed by the portal. Never infer a link.
+        assets = {(a["role"], a["href"]) for a in item["assets"]}
+        image, pdf = chart_urls(issued)
+        if ("quicklook", image) not in assets or ("product", pdf) not in assets:
+            raise ValueError(f"Missing concentration chart preview or PDF for {issued}")
+        rows.append(dict(date=issued.isoformat(), id=item["itemName"], image=image, pdf=pdf))
     return rows
 
 
@@ -85,6 +108,7 @@ def main():
         if not {x['date'] for x in old['charts']}.issubset(c['date'] for c in charts):
             raise ValueError("Listings lost prior dates; review the archive before replacing them")
     result = dict(retrieved=str(today), count=len(charts), first=charts[0]['date'], latest=charts[-1]['date'], charts=charts)
+    validate(result)
     tmp = INDEX.with_suffix('.tmp')
     tmp.write_text(json.dumps(result, ensure_ascii=False, indent=1) + '\n')
     tmp.replace(INDEX)
