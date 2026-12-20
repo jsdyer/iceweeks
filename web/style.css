@@ -3,3 +3,41 @@
 .summary{margin:.8rem 0;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
 .summary p{flex:1 1 24rem;margin:0}
 .summary button{font:inherit;cursor:pointer;border:1px solid #146083;color:#114967;background:white;font-weight:650;padding:.65rem .8rem;border-radius:.4rem}
+
+/* East Coast chart desk */
+:root{--ink:#0c3045;--line:#a6c8d5;--accent:#005679}
+body{background:linear-gradient(#def2f6,#f3fafb 670px)}
+main{max-width:1370px}
+nav{padding:12px 0;font:700 .85rem/1.5 ui-monospace,monospace}
+header{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:1.5rem;padding:16px 0}
+header svg{max-width:100%;height:auto;justify-self:center}
+header p{max-width:55ch;margin:.4em 0;font-size:1.05rem}
+h1{font:bold italic clamp(3.3rem,6vw,5.8rem)/1 Georgia,serif}
+.timeline{border:0;background:linear-gradient(110deg,#092d46,#10495e);box-shadow:0 5px 16px #08324316}
+.steps button{min-height:42px;border-radius:5px;font-weight:650}
+#play{background:#ffbc7f;border-color:#ffbc7f;min-width:7.5rem}
+#week{margin:.4rem 0 0;accent-color:#ffbe86;cursor:pointer}
+#strip{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));gap:4px;margin-top:.7rem}
+#strip button,.key i{background:transparent;color:#f0ffff;border:1px dashed #88acbe;border-radius:4px}
+#strip button{font:bold .88rem/1 ui-monospace,monospace;padding:.65rem 0;cursor:pointer}
+#strip .both,.key .both{background:#86dadf;border:1px solid #86dadf;color:#072d40}
+#strip .one,.key .one{background:linear-gradient(130deg,#306b83 52%,#1e536e 52%);border:1px solid #9ec5d1}
+#strip button[aria-pressed=true]{outline:2px solid #ffbc7f;outline-offset:1px;text-decoration:underline;text-underline-offset:3px}
+#strip button:focus-visible,#strip button:hover{background:#ffcf99;color:#12334b}
+.key{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;font-size:.84rem;margin-top:.65rem}
+.key span{display:flex;align-items:center;gap:.32rem}
+.key i{width:1em;height:1em}
+.key span:first-child{font-weight:700;margin-right:.25rem}
+.summary button{padding:.52rem .7rem}
+#share-note:empty{display:none}
+#share-note{overflow-wrap:anywhere;max-width:100%}
+.summary button:hover,.steps button:hover:not(:disabled){background:#fff2d0}
+article{border-top:4px solid #178096;box-shadow:0 4px 18px #0b42580d}
+article+article{border-top-color:#d37438}
+.range{font-weight:650}
+footer{margin-top:1.7rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+footer h2{margin-top:0}
+@media(max-width:815px){#strip{grid-template-columns:repeat(11,minmax(0,1fr))}.key{gap:.65rem}header{grid-template-columns:minmax(0,1fr);position:relative;gap:0}header svg{position:absolute;top:1rem;right:0;width:31%;max-height:68px}h1{font-size:clamp(2.5rem,9vw,3.5rem);margin-bottom:1rem}header p{font-size:1rem}}
+@media(max-width:520px){.steps{gap:.3rem}.steps button{padding:.45rem .65rem}#play{min-width:0}.key span:first-child{width:100%}.key{row-gap:.1rem}.ticks{font-size:.69rem}.controls{flex-wrap:wrap}.controls output{font-size:1rem}.timeline{padding:11px}#strip{gap:4px}#strip button{font-size:.81rem}article select{max-width:100%}}
+@media(max-width:360px){.controls label{display:none}#strip{grid-template-columns:repeat(8,minmax(0,1fr))}.controls output{font-size:.9rem}.steps button{font-size:.9rem;padding:.4rem .57rem}.ticks{font-size:.65rem;gap:.25rem}}
+@media print{#strip,.key,.steps,.summary button,header svg{display:none}.timeline{color:black;background:white}.pair{grid-template-columns:1fr 1fr}#week,.ticks{display:none}}

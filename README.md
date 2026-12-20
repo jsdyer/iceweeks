@@ -8,6 +8,8 @@ Compare weekly East Coast total ice concentration charts issued by the Canadian 
 Start on the latest week shared by two winters. Choose winters 2025–2026 and 2024–2025 and move to week 12 to compare the charts issued February 16, 2026 and February 17, 2025. If a week has a gap, jump to the nearest week with charts for both winters.
 <!-- /coolcode:guide -->
 
+The 22 numbered buttons show whether both, one or neither winter has a chart in that week. Hover or focus a button for the winter detail. The colours indicate coverage only. **Copy week link** pauses playback and preserves the two winter start years and the week number, starting at 1. For example, [compare week 12](https://coolcode.ca/iceweeks/#first=2025&second=2024&week=12).
+
 ## Chart source and coverage
 
 The [Ice Logistics Portal](https://www.icelogistics.info/ice-charts?iceChartProductId=2213), maintained for the International Ice Charting Working Group, indexes the Canadian Ice Service East Coast concentration product (2213). Preview images and PDF files are served by the portal’s Polar View archive. Consult the [Canadian Ice Service archive guide](https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/archive-overview/information-about-data.html) for information about Canadian ice analyses.

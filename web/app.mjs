@@ -2,6 +2,32 @@ import {season, weeks, weekDates, match, latestPair, sharedWeeks} from "./model.
 const get = id => document.getElementById(id);
 const week = get("week");
 let charts = [], timer, latest;
+const slots = [];
+function availability(first, second, selected) {
+  for (const [i, slot] of slots.entries()) {
+    const a = match(charts, first, i).length > 0;
+    const b = first !== second && match(charts, second, i).length > 0;
+    const info = a && b ? "both winters" : a ? first + "–" + (first + 1) : b ? second + "–" + (second + 1) : "neither winter";
+    slot.className = a && b ? "both" : a || b ? "one" : "";
+    slot.setAttribute("aria-pressed", String(selected === i));
+    slot.title = "Week " + (i + 1) + " · Charts for " + info;
+    slot.setAttribute("aria-label", slot.title);
+  }
+}
+function readPair(years) {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const [a,b,n] = ["first","second","week"].map(key => Number(params.get(key)));
+  if (!years.includes(a) || !years.includes(b) || !Number.isInteger(n) || n < 1 || n > weeks) return;
+  stop();
+  get("first").value = a;
+  get("second").value = b;
+  week.value = n - 1;
+}
+function weekLink() {
+  const url = new URL(location.href);
+  url.hash = new URLSearchParams({first:get("first").value, second:get("second").value, week:Number(week.value)+1});
+  return url.href;
+}
 function text(tag, value, cls) {
   const e = document.createElement(tag); e.textContent=value;
   if (cls) e.className=cls;
@@ -39,6 +65,9 @@ function render() {
   get("week-label").textContent = "Week "+(n+1)+" of "+weeks;
   get("prev").disabled=n===0;get("next").disabled=n===weeks-1;
   const first = Number(get("first").value), second = Number(get("second").value);
+  availability(first,second,n);
+  get("share-note").textContent = "";
+  week.setAttribute("aria-valuetext", "Week " + (n+1) + " of " + weeks);
   const shared = sharedWeeks(charts,first,second);
   const nearest = shared.slice().sort((a,b)=>Math.abs(a-n)-Math.abs(b-n))[0];
   const both = shared.includes(n);
@@ -54,6 +83,7 @@ function render() {
   }
   get("latest").hidden = !latest ||
     (first===latest.first && second===latest.second && n===latest.week);
+  if (new URLSearchParams(location.hash.slice(1)).has("week")) history.replaceState(null, "", weekLink());
   display("first",n);display("second",n);
 }
 function step(by) {
@@ -79,6 +109,25 @@ async function load() {
     week.value=latest.week;
   }
   if (latest) openLatest();
+  readPair(years);
+  window.addEventListener("hashchange", () => {readPair(years); render();});
+  for (let i=0; i<weeks; i++) {
+    const slot = text("button", i+1);
+    slot.type = "button";
+    slot.onclick = () => {stop(); week.value = i; render();};
+    slots.push(slot);
+    get("strip").append(slot);
+  }
+  get("share").disabled = false;
+  get("share").onclick = async () => {
+    stop();
+    const href = weekLink();
+    history.replaceState(null, "", href);
+    let message;
+    try {await navigator.clipboard.writeText(href); message = "Week link copied";}
+    catch {message = href;}
+    if (weekLink() === href) get("share-note").textContent = message;
+  };
   get("latest").onclick = ()=>{openLatest();render();week.focus();};
   get("prev").onclick = ()=>{stop();step(-1);};
   get("next").onclick = ()=>{stop();step(1);};

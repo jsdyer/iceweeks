@@ -65,6 +65,14 @@ def main():
                 assert "different winters" in page.locator("#coverage").inner_text()
                 page.locator("#latest").click()
                 assert "Both winters" in page.locator("#coverage").inner_text()
+                assert page.locator("#strip button").count() == 22
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/#first=2025&second=2024&week=12")
+                page.locator('#strip .both[aria-pressed=true]',has_text="12").wait_for()
+                page.locator("#strip button").nth(12).click()
+                page.locator("#share").click()
+                assert "week=13" in page.url
+                page.reload()
+                page.locator("#week-label",has_text="Week 13").wait_for()
                 page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")

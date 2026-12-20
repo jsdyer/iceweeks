@@ -1,12 +1,31 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eastern Canada Historical Sea Ice Charts · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/iceweeks/">
 </head><body data-tool="{{TOOL_ID}}"><main>
-<nav><a href="https://coolcode.ca/">CoolCode</a><span>East Coast · Ice archive</span></nav><header><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p></header>
-<section class="timeline" aria-label="Choose a winter week"><div class="controls"><div><label for="week">Week from December 1</label><output id="week-label" for="week"></output></div><div class="steps"><button id="prev" aria-label="Previous week">←</button><button id="play">Play weeks</button><button id="next" aria-label="Next week">→</button></div></div><input id="week" type="range" min="0" max="21" value="11" step="1"><div class="ticks"><span>December</span><span>January</span><span>February</span><span>March</span><span>April</span></div></section>
+<nav><a href="https://coolcode.ca/">CoolCode</a><span>East Coast · Ice archive</span></nav><header><div><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p></div>
+<svg viewBox="0 0 455 181" aria-hidden="true" width="455" height="181">
+  <defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#73cbd9"/><stop offset="1" stop-color="#ffebc1"/></linearGradient></defs>
+  <path fill="url(#dusk)" d="M8 130c25-27 72-30 96-60 51-61 203-96 279-17l61 77Z"/>
+  <circle cx="319" cy="57" r="34" fill="#ff9753"/>
+  <path stroke="#fff6dd" stroke-width="3" d="M272 64h108M242 72h78M110 43h79m-43-6h74"/>
+  <path fill="#438198" d="m52 118 54-31 13 9 27-12 89 26 53-25 19 4 30-14 29 14 20-5 45 35Z"/>
+  <path fill="#14617a" d="M0 111h452l-43 13 25 10-104 5-25 18-118-1-108-21L0 129Z"/>
+  <path fill="#fff" d="m53 117 49-24 13-30 31-8 15-19 34 4 16-30 11 9 11 36 26 8 28 30 38 9 14 18-97 6-119-3Z"/>
+  <path fill="#adf0f4" d="m53 117 54-23 8-31 9 16 42-4 24 27 21-92 16 52 29 12 30 29 36-1 17 18-95 6Z"/>
+  <path fill="#47a6be" d="m75 117 42-9 34 6 25-27 12 18 18-36 19 30 23 4 12-25 21 28 43 1 14 13-99 6Z"/>
+  <path fill="#297c9a" d="m138 122 53-13 19-31 18 45 43 1-32 3Z"/>
+  <path fill="#83e3eb" d="m93 126 147 5 73-6-39 16-113 3z"/>
+  <path fill="#e3f9fc" d="M57 127h138l-60 5zm206 8 93-14 45 3-56 9zm-120 13 137-7 38 8-81 4z"/>
+  <path fill="none" stroke="#0c546b" stroke-width="2" d="M56 144h69m200 0h58m-220 15h168m-123 8h47M359 41q6-5 13 3 2-8 11-10M382 59q4-5 9 1 4-6 10-6"/>
+</svg></header>
+<section class="timeline" aria-label="Choose a winter week"><div class="controls"><div><label for="week">Week from December 1</label><output id="week-label" for="week"></output></div><div class="steps"><button id="prev" aria-label="Previous week">←</button><button id="play">Play weeks</button><button id="next" aria-label="Next week">→</button></div></div><input id="week" type="range" min="0" max="21" value="11" step="1"><div class="ticks"><span>December</span><span>January</span><span>February</span><span>March</span><span>April</span></div>
+<div id="strip" role="group" aria-label="Chart availability in each week"></div>
+<div class="key"><span>Chart availability</span><span><i class="both"></i>Both</span><span><i class="one"></i>One</span><span><i></i>Neither</span></div>
+</section>
 <div class="summary">
 <p id="coverage" role="status"></p>
+<button id="share" disabled>Copy week link</button><span id="share-note" role="status"></span>
 <button id="compare" hidden></button>
 <button id="latest" hidden>Latest comparison</button>
 </div>
 <section class="pair" aria-label="Compare seasons"><article><label for="first">First winter</label><select id="first"></select><div id="chart-first" class="chart" aria-live="polite"></div></article><article><label for="second">Second winter</label><select id="second"></select><div id="chart-second" class="chart" aria-live="polite"></div></article></section>
-<footer><h2>Reading the charts</h2><p>Colours show ice concentration. Open the original PDF to read the chart legend at full resolution. The dates under each winter show when the Canadian Ice Service issued that chart. An empty week means this index contains no chart for it. That tells us nothing about how much ice there was.</p><p id="stamp">Loading the chart index…</p><p><a href="https://www.icelogistics.info/ice-charts?iceChartProductId=2213">Chart catalogue</a> · <a href="https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/archive-overview/information-about-data.html">Canadian Ice Service archive</a> · <a href="{{SOURCE_URL}}">Project and methods</a></p> <a href="https://coolcode.ca/report/?tool=iceweeks" referrerpolicy="no-referrer">Report an issue</a></footer></main><script type="module" src="./app.mjs"></script></body></html>
+<footer><h2>Reading the charts</h2><p>Colours show ice concentration. Open the original PDF to read the chart legend at full resolution. The dates under each winter show when the Canadian Ice Service issued that chart. An empty week means this index contains no chart for it. That tells us nothing about how much ice there was.</p><p id="stamp">Loading the chart index…</p><p><a href="https://www.icelogistics.info/ice-charts?iceChartProductId=2213">Chart catalogue</a> · <a href="https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/archive-overview/information-about-data.html">Canadian Ice Service archive</a> · <a href="{{SOURCE_URL}}">Project and methods</a></p> <a href="https://coolcode.ca/report/?tool=iceweeks" referrerpolicy="no-referrer">Report an issue</a></footer></main><script type="module" src="./app.mjs?v=drift2"></script></body></html>
