@@ -10,6 +10,12 @@ Start on the latest week shared by two winters. Choose winters 2025–2026 and 2
 
 The 22 numbered buttons show whether both, one or neither winter has a chart in that week. Hover or focus a button for the winter detail. The colours indicate coverage only. **Copy week link** pauses playback and preserves the two winter start years and the week number, starting at 1. For example, [compare week 12](https://coolcode.ca/iceweeks/#first=2025&second=2024&week=12).
 
+## Machine-readable downloads
+
+[Download the chart index as CSV](https://coolcode.ca/iceweeks/data/chart-index.csv) or [open the JSON](https://coolcode.ca/iceweeks/data/index.json). The CSV records the East Coast region, December start year, one-based winter week, issue date, preview, PDF, optional GIS link and index check date. These are file references. No concentration values are extracted from the map.
+
+When the portal lists a Canadian Ice Service SIGRID3 shapefile archive for the same issue, the page links it separately from the PDF. Opening it contacts Polar View. A blank ZIP field indicates no matching catalogue link. The archive can contain coded ice polygons requiring GIS software and the provider’s metadata for interpretation. Use these records for historical analysis only.
+
 ## Chart source and coverage
 
 The [Ice Logistics Portal](https://www.icelogistics.info/ice-charts?iceChartProductId=2213), maintained for the International Ice Charting Working Group, indexes the Canadian Ice Service East Coast concentration product (2213). Preview images and PDF files are served by the portal’s Polar View archive. Consult the [Canadian Ice Service archive guide](https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/archive-overview/information-about-data.html) for information about Canadian ice analyses.

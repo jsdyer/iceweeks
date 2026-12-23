@@ -40,7 +40,7 @@ def main():
                 page.locator("#week").fill("11")
                 assert "2026-02-16" in page.locator("#chart-first").inner_text()
                 assert "2025-02-17" in page.locator("#chart-second").inner_text()
-                assert page.locator("#chart-first a").get_attribute("href").endswith(".pdf")
+                assert page.locator('#chart-first a[href$=".pdf"]').get_attribute("href").endswith(".pdf")
                 page.locator("#next").click()
                 assert "Week 13" in page.locator("#week-label").inner_text()
                 page.locator("#play").click()
@@ -52,10 +52,15 @@ def main():
                 assert "No chart indexed" in page.locator("#chart-second").inner_text()
                 assert page.locator("#prev").is_disabled()
                 page.locator("#first").select_option("2026")
-                first_pdf = page.locator("#chart-first a")
+                first_pdf = page.locator('#chart-first a[href$=".pdf"]')
                 assert first_pdf.get_attribute("href").endswith("/20261207/WIS57CT_20261207.pdf")
                 page.locator("#next").click()
                 assert first_pdf.get_attribute("href").endswith("/20261214/WIS57CT_20261214.pdf")
+                gis = page.locator('#chart-first a[href$=".zip"]')
+                assert gis.get_attribute("href").endswith("/20261214/14122026_CEXPREC.zip")
+                with page.expect_download() as download:
+                    page.click('a[download]')
+                assert download.value.suggested_filename == "chart-index.csv"
                 page.locator("#second").select_option("2025")
                 page.locator("#week").fill("11")
                 if page.locator("#compare").is_visible():

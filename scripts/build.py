@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
+import csv
+from datetime import date
 from html import escape
 import json
 from pathlib import Path
@@ -42,6 +44,24 @@ def metadata(root=ROOT):
     return tool
 
 
+def write_catalogue(stage):
+    data = stage / "data"
+    index = json.loads((data / "index.json").read_text(encoding="utf-8"))
+    validate(index)
+    with (data / "chart-index.csv").open("w", newline="", encoding="utf-8") as file:
+        out = csv.writer(file)
+        out.writerow(["region", "winter_start_year", "week", "issued", "preview_url",
+                      "chart_pdf_url", "sigrid3_zip_url", "index_checked"])
+        for chart in index["charts"]:
+            issued = date.fromisoformat(chart["date"])
+            year = issued.year if issued.month == 12 else issued.year - 1
+            week = (issued - date(year, 12, 1)).days // 7 + 1
+            if issued.month not in (12, 1, 2, 3, 4):
+                raise ValueError("Unexpected date outside the winter index")
+            out.writerow(["East Coast", year, week, issued, chart["image"], chart["pdf"],
+                          chart.get("gis", ""), index["retrieved"]])
+
+
 def build(root=ROOT):
     tool = metadata(root)
     output = root / "dist"
@@ -53,7 +73,7 @@ def build(root=ROOT):
     with tempfile.TemporaryDirectory(prefix="coolcode-tool-") as temporary:
         stage = Path(temporary) / "site"
         shutil.copytree(web, stage)
-        validate(json.loads((stage / "data/index.json").read_text(encoding="utf-8")))
+        write_catalogue(stage)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
         for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():

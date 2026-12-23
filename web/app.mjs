@@ -54,7 +54,13 @@ function display(which, current) {
   for (const c of matches) {
     const p = text("p","Issued "+c.date+" · ","source");
     const link = text("a","Open chart PDF"); link.href=c.pdf;
-    p.append(link); card.append(p);
+    p.append(link);
+    if (c.gis) {
+      const data = text("a", "SIGRID3 shapefile (ZIP)");
+      data.href = c.gis;
+      p.append(" · ", data);
+    }
+    card.append(p);
   }
 }
 function stop() {
@@ -137,7 +143,8 @@ async function load() {
     get("play").textContent="Pause";timer=setInterval(()=>step(1),2200);
   };
   week.addEventListener("input",()=>{stop();render();});
-  get("stamp").textContent = meta.count+" chart dates · "+meta.first+" to "+meta.latest+" · Index retrieved "+meta.retrieved+". Historical charts cover December through April. Images load from the Ice Logistics Portal archive.";
+  const gisCount = charts.filter(chart => chart.gis).length;
+  get("stamp").textContent = meta.count+" chart dates · "+gisCount+" with GIS data · "+meta.first+" to "+meta.latest+" · Index retrieved "+meta.retrieved+". Historical charts cover December through April. Images load from the Ice Logistics Portal archive.";
   render();
 }
 load().catch(()=>{get("stamp").textContent="Could not load chart dates. Reload the page or open the source catalogue.";});

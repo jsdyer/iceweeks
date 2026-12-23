@@ -30,6 +30,17 @@ class SourceTests(unittest.TestCase):
             entry, = catalogue(*assets)
             self.assertEqual(entry["pdf"], PDF["href"])
             self.assertEqual(entry["image"], IMAGE["href"])
+            self.assertEqual(entry.get("gis"), ZIP["href"] if ZIP in assets else None)
+
+    def test_gis_must_match_date_role_and_archive(self):
+        wrong_date = ZIP["href"].replace("07122026", "14122026")
+        for other in [dict(ZIP, href=wrong_date), dict(ZIP, role="thumbnail"),
+                      dict(ZIP, href=ZIP["href"].replace("2215", "2213"))]:
+            entry, = catalogue(IMAGE, PDF, other)
+            self.assertNotIn("gis", entry)
+        date = entry["date"]
+        with self.assertRaises(ValueError):
+            validate(dict(count=1, charts=[dict(entry, gis=wrong_date)], first=date, latest=date, retrieved=date))
 
     def test_missing_or_wrong_date_pdf_cannot_be_guessed_from_preview(self):
         wrong = dict(PDF, href=PDF["href"].replace("20261207", "20261214"))

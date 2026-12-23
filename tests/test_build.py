@@ -1,3 +1,4 @@
+import csv
 import json
 from pathlib import Path
 import shutil
@@ -33,6 +34,18 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="./style.css"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
+
+    def test_chart_links_follow_the_interface_week_numbers(self):
+        build(self.root)
+        with (self.root / "dist/data/chart-index.csv").open(newline="") as src:
+            rows = list(csv.DictReader(src))
+        index = json.loads((self.root / "web/data/index.json").read_text())
+        self.assertEqual(len(rows), index["count"])
+        row = next(row for row in rows if row["issued"] == "2026-02-16")
+        self.assertEqual((row["week"], row["winter_start_year"]), ("12", "2025"))
+        for row, chart in zip(rows, index["charts"]):
+            self.assertEqual(row["sigrid3_zip_url"], chart.get("gis", ""))
+            self.assertEqual(row["chart_pdf_url"], chart["pdf"])
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")

@@ -43,6 +43,11 @@ def chart_urls(issued):
     return stem + ".ql.jpg", stem + ".pdf"
 
 
+def gis_url(issued):
+    return ("https://www.polarview.aq/images/ilp/products/22_CIS/"
+            f"2215_CanadaEastCoast_SIGRID3/{issued:%Y%m%d}/{issued:%d%m%Y}_CEXPREC.zip")
+
+
 def validate(index):
     charts = index["charts"]
     if not charts or index["count"] != len(charts):
@@ -54,6 +59,8 @@ def validate(index):
     for day, row in zip(days, charts):
         if (row["image"], row["pdf"]) != chart_urls(day):
             raise ValueError(f"Expected matching East Coast chart preview and PDF for {day}")
+        if "gis" in row and row["gis"] != gis_url(day):
+            raise ValueError(f"Unexpected SIGRID3 archive for {day}")
 
 
 def parse(page, start, end):
@@ -73,7 +80,11 @@ def parse(page, start, end):
         image, pdf = chart_urls(issued)
         if ("quicklook", image) not in assets or ("product", pdf) not in assets:
             raise ValueError(f"Missing concentration chart preview or PDF for {issued}")
-        rows.append(dict(date=issued.isoformat(), id=item["itemName"], image=image, pdf=pdf))
+        row = dict(date=issued.isoformat(), id=item["itemName"], image=image, pdf=pdf)
+        gis = gis_url(issued)
+        if ("product", gis) in assets:
+            row["gis"] = gis
+        rows.append(row)
     return rows
 
 
