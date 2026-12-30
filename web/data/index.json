@@ -1,8 +1,8 @@
 {
- "retrieved": "2026-12-23",
- "count": 57,
+ "retrieved": "2026-12-30",
+ "count": 58,
  "first": "2024-02-12",
- "latest": "2026-12-14",
+ "latest": "2026-12-21",
  "charts": [
   {
    "date": "2024-02-12",
@@ -347,6 +347,13 @@
    "image": "https://www.polarview.aq/images/ilp/products/22_CIS/2213_CanadaEastCoast_Conc/20261214/WIS57CT_20261214.ql.jpg",
    "pdf": "https://www.polarview.aq/images/ilp/products/22_CIS/2213_CanadaEastCoast_Conc/20261214/WIS57CT_20261214.pdf",
    "gis": "https://www.polarview.aq/images/ilp/products/22_CIS/2215_CanadaEastCoast_SIGRID3/20261214/14122026_CEXPREC.zip"
+  },
+  {
+   "date": "2026-12-21",
+   "id": "20261221",
+   "image": "https://www.polarview.aq/images/ilp/products/22_CIS/2213_CanadaEastCoast_Conc/20261221/WIS57CT_20261221.ql.jpg",
+   "pdf": "https://www.polarview.aq/images/ilp/products/22_CIS/2213_CanadaEastCoast_Conc/20261221/WIS57CT_20261221.pdf",
+   "gis": "https://www.polarview.aq/images/ilp/products/22_CIS/2215_CanadaEastCoast_SIGRID3/20261221/21122026_CEXPREC.zip"
   }
  ]
 }
